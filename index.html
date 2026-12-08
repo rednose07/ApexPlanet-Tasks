@@ -1,30 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Me</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MyStore - a demo online shop built with HTML, CSS and JavaScript.">
+  <title>MyStore</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>My Portfolio</h1>
-    <nav>
-      <a href="index.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
+  <header class="site-header">
+    <a href="#" class="logo" aria-label="MyStore home">My<span>Store</span></a>
+
+    <form class="search-bar" id="search-form" role="search">
+      <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <nav class="nav">
+      <button type="button" class="nav-btn" id="signin-link">Sign In</button>
+      <span class="user-display" id="user-display" hidden></span>
+      <button type="button" class="nav-btn" id="signout-link" hidden>Sign Out</button>
+      <button type="button" class="nav-btn" id="orders-link">Orders</button>
+      <button type="button" class="nav-btn cart-btn" id="cart-link">
+        <span aria-hidden="true">🛒</span> Cart <span class="badge" id="cart-count">0</span>
+      </button>
     </nav>
   </header>
 
-  <main>
-    <section>
-      <h2>About Me</h2>
-      <p>Hello! I'm a web developer passionate about building responsive and user-friendly websites.</p>
-    </section>
-  </main>
+  <section class="hero">
+    <h1>Everything you need, one click away</h1>
+    <p>Browse gadgets, accessories and more at friendly prices.</p>
+  </section>
 
-  <footer>
-    <p>&copy; 2025 My Portfolio</p>
-  </footer>
+  <section class="toolbar">
+    <div class="chips" id="category-chips" role="group" aria-label="Categories"></div>
+    <label class="sort">
+      <span>Sort by</span>
+      <select id="sort-select">
+        <option value="featured">Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </label>
+  </section>
+
+  <p class="result-info" id="result-info" aria-live="polite"></p>
+  <main id="product-list" class="product-grid"></main>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer" id="cart-panel" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h2>Your Cart</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="drawer-list" id="cart-items"></ul>
+    <div class="drawer-foot">
+      <p class="total">Total: <strong>₹<span id="cart-total">0</span></strong></p>
+      <button type="button" class="btn btn-block" id="checkout-btn">Checkout</button>
+      <button type="button" class="btn-link" id="clear-cart">Clear cart</button>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="orders-panel" aria-label="Your orders">
+    <div class="drawer-head">
+      <h2>Your Orders</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close orders">&times;</button>
+    </div>
+    <ul class="drawer-list" id="order-items"></ul>
+  </aside>
+
+  <div class="modal" id="signin-modal" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+    <form class="modal-box" id="signin-form">
+      <h2 id="signin-title">Sign In</h2>
+      <input type="text" id="username" placeholder="Username" autocomplete="username" required>
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password" required>
+      <p class="hint">Demo only: there are no real accounts, and the password is never stored or checked.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="signin-cancel">Cancel</button>
+        <button type="submit" class="btn">Sign In</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal" id="buy-modal" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+    <div class="modal-box">
+      <h2 id="buy-title">Confirm your order</h2>
+      <div class="buy-summary">
+        <div id="buy-img"></div>
+        <div class="buy-meta">
+          <strong id="buy-name"></strong>
+          <span id="buy-price"></span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="buy-cancel">Cancel</button>
+        <button type="button" class="btn btn-buy" id="buy-confirm">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="response-message" role="status" aria-live="polite"></div>
+
+  <footer>&copy; 2025 MyStore. All rights reserved. For demo purposes only.</footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
